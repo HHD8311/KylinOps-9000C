@@ -30,7 +30,7 @@
 
 主程序体积较大（约 69 MB，含 Qt 依赖），放在 **Releases** 里，不在仓库内：
 
-1. 到 [Releases](../../releases) 下载 `麒麟运管-aarch64`
+1. 到 [Releases](../../releases) 下载 `KylinOps-aarch64`（GitHub 会把中文资产名改成别的，仓库里这份就用英文名；`启动麒麟运管.sh` 已兼容这个名字，也可以手动改回 `麒麟运管-aarch64`）
 2. 和本仓库 `程序/` 下的 `启动麒麟运管.sh`、`图标.png` 放在同一个目录
 3. 执行：
 
@@ -40,7 +40,7 @@ bash 启动麒麟运管.sh                      # 默认走 sudo/pkexec 提权
 bash 安装到系统.sh                        # 可选：装到 /opt/kylinops，菜单里搜「麒麟运管」
 ```
 
-- 文件名必须是 `麒麟运管-aarch64`（启动器按 `麒麟运管-$(uname -m)` 查找）
+- 文件名用 `麒麟运管-aarch64` 或 `KylinOps-aarch64` 都可以（启动器按 `uname -m` 找 `麒麟运管-<arch>` / `KylinOps-<arch>`）
 - `bash 启动麒麟运管.sh --no-root` 用标准权限启动（只看不改）
 - `bash 启动麒麟运管.sh --self-test` 只做启动自检
 

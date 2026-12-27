@@ -6,7 +6,8 @@
 #
 # 说明：
 #   1) 按当前机器架构自动选择同目录下的可执行文件：
-#      优先「麒麟运管-<架构>」（如 麒麟运管-aarch64），其次「麒麟运管」单文件；
+#      优先「麒麟运管-<架构>」（如 麒麟运管-aarch64），其次「麒麟运管」单文件，
+#      再其次「KylinOps-<架构>」/「KylinOps」（从 GitHub Releases 下载时就是这两个名字）；
 #      如果找到的二进制架构与本机不一致（例如把 x86_64 文件带到飞腾 ARM 机器上），
 #      会自动改用「源码/麒麟运管.py」运行。
 #   2) 默认「打开即最高权限」。提权由程序自己完成，顺序是
@@ -82,7 +83,7 @@ fi
 # 选择本机架构可用的二进制：优先 麒麟运管-<架构>，其次 麒麟运管
 APP=""
 BIN_ARCH=""
-for cand in "$HERE/麒麟运管-$HOST_ARCH" "$HERE/麒麟运管"; do
+for cand in "$HERE/麒麟运管-$HOST_ARCH" "$HERE/麒麟运管" "$HERE/KylinOps-$HOST_ARCH" "$HERE/KylinOps"; do
     [ -f "$cand" ] || continue
     if [ ! -x "$cand" ]; then
         chmod +x "$cand" 2>/dev/null
